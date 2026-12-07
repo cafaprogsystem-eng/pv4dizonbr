@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob: mediastream:; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#10292b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>البوابة</title>
+<link rel="stylesheet" href="gate.css">
+</head>
+<body>
+
+<!-- ما في رابط API -->
+<section id="noapi" class="screen center" hidden>
+  <div class="card">
+    <h1>الصفحة محتاجة رابط الإعداد</h1>
+    <p>افتح رابط الإعداد اللي وصلك من المنظّم في رسالة خاصة. بعد كدا الصفحة بتفتكره.</p>
+  </div>
+</section>
+
+<!-- PIN -->
+<section id="login" class="screen center" hidden>
+  <form class="card" id="loginForm" autocomplete="off">
+    <h1>🎫 البوابة</h1>
+    <p class="muted" id="loginTitle"></p>
+    <label for="pin">اكتب الـPIN</label>
+    <input id="pin" type="password" inputmode="numeric" pattern="[0-9٠-٩]*" maxlength="10" autocomplete="off" required>
+    <button type="submit" id="loginBtn">دخول</button>
+    <p class="err" id="loginErr" role="alert"></p>
+  </form>
+</section>
+
+<!-- اختيار الماسح -->
+<section id="pick" class="screen center" hidden>
+  <div class="card">
+    <h1>إنت أنهي ماسح؟</h1>
+    <div id="pickList" class="pick"></div>
+    <p class="err" id="pickErr" role="alert"></p>
+  </div>
+</section>
+
+<!-- جاهز (لمسة عشان الكاميرا والصوت) -->
+<section id="ready" class="screen center" hidden>
+  <div class="card">
+    <h1 id="readyWho"></h1>
+    <p class="muted" id="readyInfo">بنحمّل التذاكر…</p>
+    <button id="startBtn" class="big" disabled>ابدأ المسح</button>
+    <p class="err" id="readyErr" role="alert"></p>
+    <button id="logoutBtn2" class="link">خروج</button>
+  </div>
+</section>
+
+<!-- المسح -->
+<section id="scan" class="screen" hidden>
+  <header id="bar">
+    <span id="stWho"></span>
+    <span id="stNet"></span>
+    <span id="stCount"></span>
+  </header>
+  <div id="testBanner" hidden>نسخة تجريبية</div>
+  <div id="dupBanner" hidden></div>
+  <div id="cam">
+    <video id="video" playsinline muted autoplay></video>
+    <div id="frame"></div>
+    <p id="hint">وجّه الكاميرا على الـQR</p>
+  </div>
+  <footer>
+    <button id="reloadBtn" class="link">تحديث القائمة</button>
+    <button id="logoutBtn" class="link">خروج</button>
+  </footer>
+</section>
+
+<!-- النتيجة -->
+<div id="res" hidden>
+  <div class="big-ico" id="resIco"></div>
+  <div class="title" id="resTitle"></div>
+  <div class="serial" id="resSerial"></div>
+  <div id="resBand" hidden><b id="resTier"></b><span id="resBandTxt"></span></div>
+  <div class="sub" id="resSub"></div>
+  <div class="tap">اضغط للمسحة الجاية</div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

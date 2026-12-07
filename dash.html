@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob: mediastream:; base-uri 'none'; form-action 'none'">
+<title>لوحة المنظّم</title>
+<link rel="stylesheet" href="gate.css">
+<style>
+body{font-size:16px}
+#dash{max-width:1100px;margin:0 auto;padding:14px 14px 40px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.top h1{margin:0;font-size:22px}
+.upd{color:#b9c8c6;font-size:14px}
+.upd.off{color:#ff8a80}
+.big{display:flex;align-items:baseline;gap:14px;margin:16px 0 6px;flex-wrap:wrap}
+.big .n{font-size:64px;font-weight:800;line-height:1}
+.big .of{font-size:22px;color:#b9c8c6}
+.prog{height:14px;background:#0b1d1f;border-radius:8px;overflow:hidden}
+.prog i{display:block;height:100%;background:#e2b65a;width:0;transition:width .6s}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-top:16px}
+.box{background:#173a3d;border-radius:14px;padding:14px 16px}
+.box h2{font-size:16px;margin:0 0 10px;color:#e2b65a}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{padding:5px 4px;text-align:right;border-bottom:1px solid #24494c}
+th{color:#b9c8c6;font-weight:600}
+.ltr{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+.ok{color:#7be38f}.bad{color:#ff8a80}.warn{color:#ffd54f}
+.bars{display:flex;align-items:flex-end;gap:6px;height:150px;padding-top:8px;direction:ltr}
+.bars div{flex:0 1 56px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:22px}
+.bars b{display:block;width:100%;background:#e2b65a;border-radius:4px 4px 0 0;min-height:2px}
+.bars span{font-size:11px;color:#b9c8c6;margin-top:4px;direction:rtl;white-space:nowrap}
+.bars em{font-style:normal;font-size:12px;margin-bottom:2px}
+.empty{color:#b9c8c6}
+.tcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.tcard{background:#0f2c2f;border-radius:12px;overflow:hidden;padding-bottom:12px}
+.tcard .th{font-weight:800;font-size:17px;padding:8px 12px}
+.tcard .tn{font-size:40px;font-weight:800;padding:8px 12px 6px}
+.tcard .prog{margin:0 12px}
+.tcard .ts{color:#b9c8c6;font-size:14px;padding:8px 12px 0}
+td.tier1{color:#E2B04A;font-weight:700} td.tier2{color:#6aa8ff;font-weight:700}
+#tb{background:#6a4dff;color:#fff;text-align:center;font-weight:700;padding:4px;border-radius:8px;margin-top:8px}
+</style>
+</head>
+<body>
+<section id="login" class="screen center" hidden>
+  <form class="card" id="loginForm" autocomplete="off">
+    <h1>لوحة المنظّم</h1>
+    <label for="pin">PIN المنظّم</label>
+    <input id="pin" type="password" inputmode="numeric" maxlength="10" required>
+    <button type="submit" id="loginBtn">دخول</button>
+    <p class="err" id="loginErr"></p>
+  </form>
+</section>
+<section id="noapi" class="screen center" hidden><div class="card"><h1>محتاجة رابط الإعداد</h1><p>افتح رابط لوحة المنظّم من القائمة في الشيت (البوابة: روابط الإعداد).</p></div></section>
+
+<main id="dash" hidden>
+  <div class="top"><h1 id="title">لوحة المنظّم</h1><span class="upd" id="upd"></span></div>
+  <div id="tb" hidden>نسخة تجريبية</div>
+  <div class="big"><span class="n" id="inside">0</span><span class="of" id="of">من 0 دخلو</span></div>
+  <div class="prog"><i id="pbar"></i></div>
+  <div class="grid">
+    <div class="box" style="grid-column:1/-1"><h2>الفئات</h2><div id="tierCards" class="tcards"></div></div>
+    <div class="box"><h2>الماسحين</h2><table id="scanners"></table></div>
+    <div class="box" style="grid-column:1/-1"><h2>الدخول كل ربع ساعة</h2><div class="bars" id="buckets"></div></div>
+    <div class="box"><h2>آخر 10 مسحات</h2><table id="last"></table></div>
+    <div class="box"><h2>تكرار (اتمسحت مرتين من غير نت)</h2><div id="dups"></div><p class="upd" id="rej"></p></div>
+  </div>
+  <p style="text-align:center"><button class="link" id="out">خروج</button></p>
+</main>
+<script src="dash.js"></script>
+</body>
+</html>
